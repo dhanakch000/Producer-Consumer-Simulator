@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Producer Consumer Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <header class="header">
+            <div>
+                <p class="eyebrow">OPERATING SYSTEMS LAB PROJECT</p>
+                <h1>Producer-Consumer Simulator</h1>
+                <p class="subtitle">Real-Time Synchronization Dashboard</p>
+            </div>
+            <div class="status-badge" id="status">READY</div>
+        </header>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <span>Produced Items</span>
+                <h2 id="produced">0</h2>
+                <p>Producer Thread</p>
+            </div>
+
+            <div class="stat-card">
+                <span>Consumed Items</span>
+                <h2 id="consumed">0</h2>
+                <p>Consumer Thread</p>
+            </div>
+
+            <div class="stat-card">
+                <span>Buffer Usage</span>
+                <h2 id="bufferCount">0/5</h2>
+                <p>Current Capacity</p>
+            </div>
+
+            <div class="stat-card">
+                <span>Processing Speed</span>
+                <h2 id="speed">700 ms</h2>
+                <p>Thread Delay</p>
+            </div>
+
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <h2>Buffer Visualization</h2>
+                    <p>Shared memory buffer with 5 slots</p>
+                </div>
+                <span id="bufferStatus" class="buffer-label">EMPTY</span>
+            </div>
+
+            <div class="buffer-container" id="buffer"></div>
+
+            <div class="progress-track">
+                <div id="progress" class="progress-bar"></div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Simulation Controls</h2>
+            <p>Manage producer and consumer threads</p>
+
+            <div class="controls">
+                <button class="btn start" onclick="sendCommand('START')">
+                    ▶ Start
+                </button>
+
+                <button class="btn pause" onclick="sendCommand('PAUSE')">
+                    ⏸ Pause
+                </button>
+
+                <button class="btn resume" onclick="sendCommand('RESUME')">
+                    ▶ Resume
+                </button>
+
+                <button class="btn stop" onclick="sendCommand('STOP')">
+                    ■ Stop
+                </button>
+
+                <button class="btn secondary" onclick="sendCommand('RESET')">
+                     ↻ Reset
+                </button>
+            </div>
+
+            <div class="speed-controls">
+                <span>Speed Control</span>
+                <button class="btn secondary" onclick="sendCommand('SPEED_DOWN')">
+                    − Slower
+                </button>
+                <button class="btn secondary" onclick="sendCommand('SPEED_UP')">
+                    + Faster
+                </button>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>System Information</h2>
+
+            <div class="info-grid">
+                <div>
+                    <span>Buffer Capacity</span>
+                    <strong>5 Items</strong>
+                </div>
+
+                <div>
+                    <span>Total Items</span>
+                    <strong>20 Items</strong>
+                </div>
+
+                <div>
+                    <span>Synchronization</span>
+                    <strong>Mutex + Condition Variable</strong>
+                </div>
+
+                <div>
+                    <span>Architecture</span>
+                    <strong>C++ + Node.js + JavaScript</strong>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Operating Systems Lab | Producer-Consumer Synchronization</p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
